@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17365d">
-<title>التشخيص ودواء الاختيار</title>
+<title>Diagnosis and drug of choice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -127,26 +127,26 @@
     color:#fff;
     font-size:13px;
     font-weight:600;
-    padding:11px 8px;
-    text-align:right;
-    border-left:1px solid rgba(255,255,255,.16);
+    padding:11px 10px;
+    text-align:left;
+    border-right:1px solid rgba(255,255,255,.16);
     white-space:nowrap;
   }
-  thead th:last-child{border-left:none}
+  thead th:last-child{border-right:none}
   tbody td{
-    padding:11px 8px;
+    padding:11px 10px;
     border-bottom:1px solid var(--line);
-    border-left:1px solid var(--line);
+    border-right:1px solid var(--line);
     vertical-align:top;
     word-wrap:break-word;
     overflow-wrap:anywhere;
   }
-  tbody td:last-child{border-left:none}
+  tbody td:last-child{border-right:none}
   tbody tr:nth-child(even){background:var(--stripe)}
   tbody tr:last-child td{border-bottom:none}
-  .c-dx{width:36%}
-  .c-drug{width:32%}
-  .c-note{width:32%}
+  .c-dx{width:34%}
+  .c-drug{width:33%}
+  .c-note{width:33%}
   tbody .c-dx{font-weight:600}
   tbody .c-drug{color:#0f4a2f;font-weight:600}
   tbody .c-note{color:#465a70;font-size:13px}
@@ -176,8 +176,8 @@
   <div class="head-row">
     <div class="head-icon" aria-hidden="true">💊</div>
     <div>
-      <h1>التشخيص ودواء الاختيار</h1>
-      <p class="sub">اكتب اسم التشخيص ويظهرلك الدواء والملاحظات</p>
+      <h1>Diagnosis and drug of choice</h1>
+      <p class="sub">Type a diagnosis to see the drug of choice and notes</p>
     </div>
   </div>
 </header>
@@ -185,12 +185,12 @@
 <main class="wrap">
   <div class="card">
     <div class="search">
-      <label for="q">ابحث عن التشخيص</label>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="اكتب اسم التشخيص...">
-      <p class="hint">مثال: التهاب، صداع، حرقان — البحث بيلاقي أي جزء من الكلمة.</p>
+      <label for="q">Search diagnosis</label>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Type a diagnosis...">
+      <p class="hint">Try: pharyngitis, urinary, migraine — any part of the word works.</p>
     </div>
 
-    <div class="banner" id="banner">الصفوف اللي تحت أمثلة للتوضيح، هتتشال وتتحط مكانها البيانات الحقيقية.</div>
+    <div class="banner" id="banner">The rows below are examples for testing. They will be replaced with the real data.</div>
 
     <div class="count" id="count"></div>
 
@@ -198,14 +198,14 @@
       <table id="tbl">
         <thead>
           <tr>
-            <th class="c-dx">التشخيص</th>
-            <th class="c-drug">دواء الاختيار</th>
-            <th class="c-note">ملاحظات</th>
+            <th class="c-dx">Diagnosis</th>
+            <th class="c-drug">Drug of choice</th>
+            <th class="c-note">Notes</th>
           </tr>
         </thead>
         <tbody id="rows"></tbody>
       </table>
-      <div class="empty" id="empty" hidden><span>🔍</span>مفيش نتيجة</div>
+      <div class="empty" id="empty" hidden><span>🔍</span>No results found</div>
     </div>
   </div>
 
@@ -214,15 +214,15 @@
 
 <script>
 /* ============================================================
-   الداتا: كل صف = تشخيص / دواء الاختيار / ملاحظات
-   ضيف أو امسح صفوف من هنا وبس.
+   DATA: each row = diagnosis / drug of choice / notes
+   Add or remove rows here only.
    ============================================================ */
 const DATA = [
-  { dx: "التهاب حلق بكتيري", drug: "أموكسيسيلين",  note: "خط أول" },
-  { dx: "حرقان بول",         drug: "نيتروفورانتوين", note: "خط أول" },
-  { dx: "حساسية الأنف",      drug: "لوراتادين",     note: "مضاد هيستامين" },
-  { dx: "التهاب المعدة",     drug: "أوميبرازول",    note: "مثبط مضخة البروتون" },
-  { dx: "صداع نصفي",         drug: "سوماتريبتان",   note: "تريبتان" }
+  { dx: "Bacterial pharyngitis",    drug: "Amoxicillin",   note: "First line" },
+  { dx: "Urinary tract infection",  drug: "Nitrofurantoin", note: "First line" },
+  { dx: "Allergic rhinitis",        drug: "Loratadine",    note: "Antihistamine" },
+  { dx: "Gastritis",                drug: "Omeprazole",    note: "Proton pump inhibitor" },
+  { dx: "Migraine",                 drug: "Sumatriptan",   note: "Triptan" }
 ];
 /* ============================================================ */
 
@@ -232,7 +232,8 @@ const emptyEl = document.getElementById('empty');
 const countEl = document.getElementById('count');
 const bannerEl = document.getElementById('banner');
 
-/* تطبيع عربي: نشيل التشكيل وألف المد، ونوحّد أ/ا و ى/ي و ة/ه */
+/* Normalise: strips Arabic diacritics/tatweel and unifies alef, yeh, teh marbuta,
+   so Arabic rows still match even if typed slightly differently. */
 function norm(s){
   return String(s == null ? '' : s)
     .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, '')
@@ -262,9 +263,9 @@ function render(){
 
   rowsEl.innerHTML = list.map(function(r){
     return '<tr>' +
-      '<td class="c-dx">' + esc(r.dx) + '</td>' +
-      '<td class="c-drug">' + esc(r.drug || '—') + '</td>' +
-      '<td class="c-note">' + esc(r.note || '—') + '</td>' +
+      '<td class="c-dx" dir="auto">' + esc(r.dx) + '</td>' +
+      '<td class="c-drug" dir="auto">' + esc(r.drug || '—') + '</td>' +
+      '<td class="c-note" dir="auto">' + esc(r.note || '—') + '</td>' +
     '</tr>';
   }).join('');
 
@@ -272,8 +273,8 @@ function render(){
   emptyEl.hidden = !nothing;
   document.getElementById('tbl').hidden = nothing;
   countEl.textContent = nothing ? '' : (input.value.trim()
-    ? 'عدد النتائج: ' + list.length
-    : 'كل الصفوف (' + list.length + ')');
+    ? 'Results: ' + list.length
+    : 'All rows (' + list.length + ')');
 }
 
 input.addEventListener('input', render);

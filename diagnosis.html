@@ -195,7 +195,7 @@
     <div class="count" id="count"></div>
 
     <div class="table-wrap">
-      <table>
+      <table id="tbl">
         <thead>
           <tr>
             <th class="c-dx">التشخيص</th>
@@ -270,6 +270,7 @@ function render(){
 
   const nothing = list.length === 0;
   emptyEl.hidden = !nothing;
+  document.getElementById('tbl').hidden = nothing;
   countEl.textContent = nothing ? '' : (input.value.trim()
     ? 'عدد النتائج: ' + list.length
     : 'كل الصفوف (' + list.length + ')');
